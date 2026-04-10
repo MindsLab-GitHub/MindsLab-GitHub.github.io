@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINDS Lab | IIT Ropar</title>
+    <meta name="description" content="Machine INtelligence and Data Science Laboratory - School of AIDE, IIT Ropar">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2a4a7f;
+            --accent: #e53e3e;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-brand span { color: #fc8181; }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: white; }
+
+        .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5282 50%, var(--primary-light) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero .affiliation {
+            font-size: 1rem;
+            opacity: 0.75;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .hero-stat { text-align: center; }
+        .hero-stat .number { font-size: 2rem; font-weight: 700; }
+        .hero-stat .label { font-size: 0.85rem; opacity: 0.8; }
+
+        /* Sections */
+        section { padding: 4rem 2rem; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Research Grid */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .research-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .research-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .research-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .research-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: box-shadow 0.2s, transform 0.2s;
+            display: block;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+
+        .project-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+        }
+
+        .project-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #ebf4ff;
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p { margin-bottom: 1rem; color: var(--text); }
+
+        .about-sidebar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .about-sidebar h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-sidebar ul { list-style: none; }
+
+        .about-sidebar li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-sidebar li:last-child { border-bottom: none; }
+
+        /* Programs */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .program-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .program-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .program-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* Contact */
+        .contact-section { background: var(--primary); color: white; }
+
+        .contact-section .section-title { color: white; }
+        .contact-section .section-desc { color: rgba(255,255,255,0.75); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .contact-item p { font-size: 0.9rem; opacity: 0.85; }
+        .contact-item a { color: #90cdf4; text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer {
+            background: #0f2440;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                background: var(--primary);
+                padding: 1rem 2rem;
+                gap: 1rem;
+            }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 1.5rem; }
+            .research-grid, .project-grid { grid-template-columns: 1fr; }
+            .about-content { grid-template-columns: 1fr; }
+            .programs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <nav>
+        <div class="nav-brand">MINDS <span>Lab</span></div>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://github.com/MindsLab-GitHub" target="_blank">GitHub</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>MINDS Lab</h1>
+    <p class="subtitle">Machine INtelligence and Data Science Laboratory</p>
+    <p class="affiliation">School of Artificial Intelligence and Data Engineering (AIDE) | IIT Ropar</p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="number">30+</div>
+            <div class="label">Projects</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">6</div>
+            <div class="label">Research Areas</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">19+</div>
+            <div class="label">Languages Supported</div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About the Lab</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>MINDS Lab is a research laboratory within the School of Artificial Intelligence and Data Engineering (AIDE) at the Indian Institute of Technology Ropar. We work at the intersection of machine learning, data science, and applied artificial intelligence to address both fundamental and real-world challenges.</p>
+                <p>Our research spans healthcare AI, bioinformatics, computer vision, natural language processing, and trustworthy AI. We are committed to developing methods that are not only accurate but also interpretable, robust, and deployable in practice.</p>
+                <p>The lab fosters a collaborative environment where students, researchers, and industry partners work together to push the boundaries of what intelligent systems can achieve.</p>
+            </div>
+            <div class="about-sidebar">
+                <h3>Quick Facts</h3>
+                <ul>
+                    <li><strong>Institute:</strong> IIT Ropar</li>
+                    <li><strong>School:</strong> AIDE</li>
+                    <li><strong>Location:</strong> Rupnagar, Punjab</li>
+                    <li><strong>Focus:</strong> ML, Data Science, AI</li>
+                    <li><strong>Open Source:</strong> 30+ repositories</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Research -->
+<section id="research" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Research Areas</h2>
+        <p class="section-desc">Our work spans multiple domains with a focus on developing robust, interpretable, and impactful AI systems.</p>
+        <div class="research-grid">
+            <div class="research-card">
+                <h3>AI for Healthcare</h3>
+                <p>Cancer biomarker discovery, drug response prediction, radiology report generation, clinical LLMs, survival model calibration, and medical model quantization.</p>
+            </div>
+            <div class="research-card">
+                <h3>Bioinformatics</h3>
+                <p>Protein function prediction, multi-omics data integration, antimicrobial peptide prediction, drug-target interaction modeling, and domain adaptation for tumor analysis.</p>
+            </div>
+            <div class="research-card">
+                <h3>Computer Vision</h3>
+                <p>Whole-slide histopathology image analysis, image segmentation, object detection at irregular framerates, defect detection in manufacturing, and explainable visual models.</p>
+            </div>
+            <div class="research-card">
+                <h3>Deep Learning</h3>
+                <p>Self-supervised learning with autoencoders, transformer architectures with dynamic attention, knowledge distillation, model compression (SCALE, CAGE), and mixture of experts.</p>
+            </div>
+            <div class="research-card">
+                <h3>Trustworthy AI</h3>
+                <p>Explainable AI for vision and language, uncertainty quantification in multi-omics, handling imbalanced and noisy datasets, and causal reasoning under missing modalities.</p>
+            </div>
+            <div class="research-card">
+                <h3>Graph & Representation Learning</h3>
+                <p>Hyperbolic embeddings for cancer taxonomies, graph-augmented agentic reasoning over hybrid knowledge stores, and knowledge graph-based approaches for biomedical applications.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">Open-source research projects from our lab. All code is available on GitHub.</p>
+        <div class="project-grid">
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Multi-Modal-Cancer-Biomarker-Discovery" target="_blank">
+                <h3>Multi-Modal Cancer Biomarker Discovery</h3>
+                <p>Integrating multi-modal data for cancer biomarker identification and analysis.</p>
+                <span class="project-tag">Healthcare</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Hierarchical-MIL-Transformer-for-Whole-Slide-Image-Analysis" target="_blank">
+                <h3>Hierarchical MIL Transformer for WSI Analysis</h3>
+                <p>Hierarchical transformer architecture for pathology whole-slide image analysis.</p>
+                <span class="project-tag">Computer Vision</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/XAI-for-Vision-A-Joint-Classification-and-Segmentation-Framework" target="_blank">
+                <h3>XAI for Vision</h3>
+                <p>Self-explainable vision model that jointly performs classification and generates explanation maps aligned with segmentation masks.</p>
+                <span class="project-tag">Trustworthy AI</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Hyperbolic-Cancer-Taxonomy" target="_blank">
+                <h3>Hyperbolic Cancer Taxonomy</h3>
+                <p>Poincar&eacute; embeddings for cancer type hierarchies with biological validation.</p>
+                <span class="project-tag">Representation Learning</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Uncertainty-Aware-MultiOmics-Missing-Modality" target="_blank">
+                <h3>Uncertainty-Aware Multi-Omics</h3>
+                <p>Causal and uncertainty aware multi-omics learning under missing modalities with generative cross-modal imputation.</p>
+                <span class="project-tag">Bioinformatics</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/SCALE-Small-Compressed-Accurate-Language-Engine" target="_blank">
+                <h3>SCALE</h3>
+                <p>Small Compressed Accurate Language Engine for efficient NLP deployment.</p>
+                <span class="project-tag">Deep Learning</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Graph-Augmented-Agentic-Reasoning-over-Hybrid-Stores" target="_blank">
+                <h3>Graph-Augmented Agentic Reasoning</h3>
+                <p>Agentic reasoning over hybrid knowledge stores with graph augmentation.</p>
+                <span class="project-tag">Graph Learning</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Medical-Model-Quantization" target="_blank">
+                <h3>Medical Model Quantization</h3>
+                <p>INT8/INT4 quantization, structured pruning, and GGUF/GPTQ compression for medical NLP models.</p>
+                <span class="project-tag">Healthcare</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Drug-Response-Prediction" target="_blank">
+                <h3>Drug Response Prediction</h3>
+                <p>Jointly learning from drug structure and tumor genomics for response prediction.</p>
+                <span class="project-tag">Bioinformatics</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Leveraging-Autoencoders-and-Sparse-Encoders-for-Self-Supervised-Learning" target="_blank">
+                <h3>Autoencoders for Self-Supervised Learning</h3>
+                <p>Harnessing autoencoders and sparse encoders for robust representation learning from unlabeled data.</p>
+                <span class="project-tag">Deep Learning</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Radiology-Report-Generation" target="_blank">
+                <h3>Radiology Report Generation</h3>
+                <p>Automated generation of radiology reports from medical imaging data.</p>
+                <span class="project-tag">Healthcare</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Survival-Model-Calibration" target="_blank">
+                <h3>Survival Model Calibration</h3>
+                <p>Calibration analysis and correction for Cox, RSF, DeepSurv, and MTLR survival models.</p>
+                <span class="project-tag">Healthcare</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Improving-Transformer-Robustness-with-Dynamic-Attention" target="_blank">
+                <h3>Dynamic Attention Transformers</h3>
+                <p>Improving transformer robustness through dynamic attention mechanisms.</p>
+                <span class="project-tag">Deep Learning</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Protein-Functionality-Prediction-with-MoE" target="_blank">
+                <h3>Protein Function Prediction with MoE</h3>
+                <p>Mixture of Experts approach for protein functionality prediction.</p>
+                <span class="project-tag">Bioinformatics</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Ensemble-Protein-Embedding-Framework-for-AMP-Prediction" target="_blank">
+                <h3>Ensemble Protein Embeddings for AMP</h3>
+                <p>Ensemble protein embedding framework for antimicrobial peptide prediction.</p>
+                <span class="project-tag">Bioinformatics</span>
+            </a>
+            <a class="project-card" href="https://github.com/MindsLab-GitHub/Knowledge-Distillation-for-Clinical-LLMs" target="_blank">
+                <h3>Knowledge Distillation for Clinical LLMs</h3>
+                <p>Distilling knowledge from large language models for clinical applications.</p>
+                <span class="project-tag">Healthcare</span>
+            </a>
+        </div>
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="https://github.com/orgs/MindsLab-GitHub/repositories" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: none;">View all projects on GitHub &rarr;</a>
+        </p>
+    </div>
+</section>
+
+<!-- Programs -->
+<section id="programs" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Programs</h2>
+        <p class="section-desc">The School of AIDE at IIT Ropar offers the following programs.</p>
+        <div class="programs-grid">
+            <div class="program-card">
+                <h3>B.Tech</h3>
+                <p>Undergraduate program in Artificial Intelligence and Data Engineering</p>
+            </div>
+            <div class="program-card">
+                <h3>M.Tech</h3>
+                <p>Postgraduate program in Artificial Intelligence and Data Engineering</p>
+            </div>
+            <div class="program-card">
+                <h3>Ph.D.</h3>
+                <p>Doctoral research with opportunities in all lab focus areas</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-desc">Interested in collaborating or joining the lab? Get in touch.</p>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Address</h3>
+                <p>School of AIDE<br>Indian Institute of Technology Ropar<br>Rupnagar, Punjab 140001, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>Institute</h3>
+                <p><a href="https://www.iitrpr.ac.in" target="_blank">www.iitrpr.ac.in</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/MindsLab-GitHub" target="_blank">github.com/MindsLab-GitHub</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>MINDS Lab &mdash; School of AIDE, IIT Ropar | <a href="https://github.com/MindsLab-GitHub">GitHub</a></p>
+</footer>
+
+</body>
+</html>
